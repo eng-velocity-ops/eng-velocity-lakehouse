@@ -14,7 +14,7 @@ PR_DQ_RULES = {
     "valid_pr_id": "pr_id IS NOT NULL AND pr_id > 0",
     "valid_pr_repo_id": "repo_id IS NOT NULL AND repo_id > 0",
     "valid_pr_number": "pr_number IS NOT NULL AND pr_number > 0",
-    "valid_pr_state": "pr_state IS NOT NULL AND pr_state IN ('open', 'closed')",
+    "valid_pr_state": "pr_state IS NOT NULL AND pr_state IN ('open', 'closed', 'merged')",
     "valid_pr_created_at": "created_at_ts IS NOT NULL",
 }
 
@@ -73,7 +73,11 @@ def silver_pull_requests_clean():
         F.trim(F.col("body")).alias("body"),
         F.lower(F.trim(F.col("state"))).alias("pr_state"),
         F.coalesce(F.col("draft"), F.lit(False)).alias("is_draft"),
-        F.coalesce(F.col("merged"), F.col("merged_at").isNotNull()).alias("is_merged"),
+        F.coalesce(
+            F.col("merged"),
+            F.col("merged_at").isNotNull(),
+            F.lower(F.trim(F.col("state"))) == F.lit("merged"),
+        ).alias("is_merged"),
         F.coalesce(F.col("locked"), F.lit(False)).alias("is_locked"),
         F.nullif(F.trim(F.col("active_lock_reason")), F.lit("")).alias("active_lock_reason"),
         F.coalesce(F.nullif(F.trim(F.col("user_login")), F.lit("")), F.lit("unknown")).alias("author_login"),
@@ -159,7 +163,7 @@ def silver_quarantine_github_events():
         | F.col("number").isNull()
         | (F.col("number") <= 0)
         | F.col("state").isNull()
-        | (~F.lower(F.trim(F.col("state"))).isin("open", "closed"))
+        | (~F.lower(F.trim(F.col("state"))).isin("open", "closed", "merged"))
         | F.to_timestamp(F.col("created_at")).isNull()
     ).select(
         F.lit("pull_request").alias("entity_type"),
@@ -168,7 +172,10 @@ def silver_quarantine_github_events():
         F.when(F.col("id").isNull() | (F.col("id") <= 0), F.lit("INVALID_PR_ID"))
         .when(F.col("repository_id").isNull() | (F.col("repository_id") <= 0), F.lit("INVALID_REPO_ID"))
         .when(F.col("number").isNull() | (F.col("number") <= 0), F.lit("INVALID_PR_NUMBER"))
-        .when(F.col("state").isNull() | (~F.lower(F.trim(F.col("state"))).isin("open", "closed")), F.lit("INVALID_PR_STATE"))
+        .when(
+            F.col("state").isNull() | (~F.lower(F.trim(F.col("state"))).isin("open", "closed", "merged")),
+            F.lit("INVALID_PR_STATE"),
+        )
         .otherwise(F.lit("MISSING_OR_INVALID_CREATED_AT"))
         .alias("quarantine_reason"),
         F.to_json(F.struct("*")).alias("raw_payload_json"),
