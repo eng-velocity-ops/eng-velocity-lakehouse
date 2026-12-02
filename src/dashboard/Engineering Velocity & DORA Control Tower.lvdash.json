@@ -1,0 +1,867 @@
+{
+  "datasets": [
+    {
+      "name": "5937cde6",
+      "displayName": "gold_contributor_velocity",
+      "config": {
+        "version": "1.1",
+        "source": "eng_ops_prod.gold.gold_contributor_velocity",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "178c1822",
+      "displayName": "gold_daily_dora_metrics",
+      "config": {
+        "version": "1.1",
+        "source": "eng_ops_prod.gold.gold_daily_dora_metrics",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "eb58b939",
+      "displayName": "gold_issue_resolution_fact",
+      "config": {
+        "version": "1.1",
+        "source": "eng_ops_prod.gold.gold_issue_resolution_fact",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "8fe8df44",
+      "displayName": "gold_pr_velocity_fact",
+      "config": {
+        "version": "1.1",
+        "source": "eng_ops_prod.gold.gold_pr_velocity_fact",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "d63c8ecb",
+      "displayName": "gold_repo_health_summary",
+      "config": {
+        "version": "1.1",
+        "source": "eng_ops_prod.gold.gold_repo_health_summary",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "2a00fa67",
+      "displayName": "Untitled page",
+      "layout": [
+        {
+          "widget": {
+            "name": "repository",
+            "queries": [
+              {
+                "name": "dashboards/01f1ee4daede14de86b020bb7575eca5/datasets/01f1ee4de27b1f8fa4b4b96e5dab7820_repo_name",
+                "query": {
+                  "datasetName": "5937cde6",
+                  "fields": [
+                    {
+                      "name": "repo_name",
+                      "expression": "`repo_name`"
+                    },
+                    {
+                      "name": "repo_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1ee4daede14de86b020bb7575eca5/datasets/01f1ee4de2c31369928d3e3efae2fb74_repo_name",
+                "query": {
+                  "datasetName": "178c1822",
+                  "fields": [
+                    {
+                      "name": "repo_name",
+                      "expression": "`repo_name`"
+                    },
+                    {
+                      "name": "repo_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1ee4daede14de86b020bb7575eca5/datasets/01f1ee4de5031bf584b9d9616b38ff8d_repo_name",
+                "query": {
+                  "datasetName": "eb58b939",
+                  "fields": [
+                    {
+                      "name": "repo_name",
+                      "expression": "`repo_name`"
+                    },
+                    {
+                      "name": "repo_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1ee4daede14de86b020bb7575eca5/datasets/01f1ee4de56d16118a06072bd88cd75f_repo_name",
+                "query": {
+                  "datasetName": "8fe8df44",
+                  "fields": [
+                    {
+                      "name": "repo_name",
+                      "expression": "`repo_name`"
+                    },
+                    {
+                      "name": "repo_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1ee4daede14de86b020bb7575eca5/datasets/01f1ee4de6e5150794b5d3adf40fce6f_repo_name",
+                "query": {
+                  "datasetName": "d63c8ecb",
+                  "fields": [
+                    {
+                      "name": "repo_name",
+                      "expression": "`repo_name`"
+                    },
+                    {
+                      "name": "repo_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Repository",
+                  "fields": []
+                }
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "repo_name",
+                    "queryName": "dashboards/01f1ee4daede14de86b020bb7575eca5/datasets/01f1ee4de27b1f8fa4b4b96e5dab7820_repo_name"
+                  },
+                  {
+                    "fieldName": "repo_name",
+                    "queryName": "dashboards/01f1ee4daede14de86b020bb7575eca5/datasets/01f1ee4de2c31369928d3e3efae2fb74_repo_name"
+                  },
+                  {
+                    "fieldName": "repo_name",
+                    "queryName": "dashboards/01f1ee4daede14de86b020bb7575eca5/datasets/01f1ee4de5031bf584b9d9616b38ff8d_repo_name"
+                  },
+                  {
+                    "fieldName": "repo_name",
+                    "queryName": "dashboards/01f1ee4daede14de86b020bb7575eca5/datasets/01f1ee4de56d16118a06072bd88cd75f_repo_name"
+                  },
+                  {
+                    "fieldName": "repo_name",
+                    "queryName": "dashboards/01f1ee4daede14de86b020bb7575eca5/datasets/01f1ee4de6e5150794b5d3adf40fce6f_repo_name"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "activity-date-range",
+            "queries": [
+              {
+                "name": "dashboards/01f1ee4daede14de86b020bb7575eca5/datasets/01f1ee4de2c31369928d3e3efae2fb74_metric_date",
+                "query": {
+                  "datasetName": "178c1822",
+                  "fields": [
+                    {
+                      "name": "metric_date",
+                      "expression": "`metric_date`"
+                    },
+                    {
+                      "name": "metric_date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1ee4daede14de86b020bb7575eca5/datasets/01f1ee4de56d16118a06072bd88cd75f_created_date",
+                "query": {
+                  "datasetName": "8fe8df44",
+                  "fields": [
+                    {
+                      "name": "created_date",
+                      "expression": "`created_date`"
+                    },
+                    {
+                      "name": "created_date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1ee4daede14de86b020bb7575eca5/datasets/01f1ee4de5031bf584b9d9616b38ff8d_created_date",
+                "query": {
+                  "datasetName": "eb58b939",
+                  "fields": [
+                    {
+                      "name": "created_date",
+                      "expression": "`created_date`"
+                    },
+                    {
+                      "name": "created_date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Activity Date Range",
+                  "fields": []
+                }
+              },
+              "widgetType": "filter-date-range-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "metric_date",
+                    "queryName": "dashboards/01f1ee4daede14de86b020bb7575eca5/datasets/01f1ee4de2c31369928d3e3efae2fb74_metric_date"
+                  },
+                  {
+                    "fieldName": "created_date",
+                    "queryName": "dashboards/01f1ee4daede14de86b020bb7575eca5/datasets/01f1ee4de56d16118a06072bd88cd75f_created_date"
+                  },
+                  {
+                    "fieldName": "created_date",
+                    "queryName": "dashboards/01f1ee4daede14de86b020bb7575eca5/datasets/01f1ee4de5031bf584b9d9616b38ff8d_created_date"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "total-commits",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d63c8ecb",
+                  "fields": [
+                    {
+                      "name": "sum(total_commits)",
+                      "expression": "SUM(`total_commits`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": false,
+                "title": {
+                  "value": "Total Commits",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(total_commits)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "pr-merge-rate",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d63c8ecb",
+                  "fields": [
+                    {
+                      "name": "avg(pr_merge_rate_pct)",
+                      "expression": "AVG(`pr_merge_rate_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "PR Merge Rate (%)",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "avg(pr_merge_rate_pct)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 1,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "avg-pr-lead-time-hrs",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d63c8ecb",
+                  "fields": [
+                    {
+                      "name": "avg(avg_pr_cycle_time_hours)",
+                      "expression": "AVG(`avg_pr_cycle_time_hours`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Avg PR Lead Time (Hrs)",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "avg(avg_pr_cycle_time_hours)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 1,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "dora-lead-time-tier",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d63c8ecb",
+                  "fields": [
+                    {
+                      "name": "first(dora_lead_time_tier)",
+                      "expression": "FIRST(`dora_lead_time_tier`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "DORA Lead-Time Tier",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "first(dora_lead_time_tier)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 1,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "daily-commit-merged-pr-throughput",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "178c1822",
+                  "fields": [
+                    {
+                      "name": "daily(metric_date)",
+                      "expression": "DATE_TRUNC(\"DAY\", `metric_date`)"
+                    },
+                    {
+                      "name": "sum(commits_count)",
+                      "expression": "SUM(`commits_count`)"
+                    },
+                    {
+                      "name": "sum(prs_merged_count)",
+                      "expression": "SUM(`prs_merged_count`)"
+                    },
+                    {
+                      "name": "sum(prs_opened_count)",
+                      "expression": "SUM(`prs_opened_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Daily Commit & Merged PR Throughput",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "daily(metric_date)",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "fields": [
+                    {
+                      "fieldName": "sum(commits_count)",
+                      "displayName": "Commits"
+                    },
+                    {
+                      "fieldName": "sum(prs_merged_count)",
+                      "displayName": "PRs Merged"
+                    },
+                    {
+                      "fieldName": "sum(prs_opened_count)",
+                      "displayName": "PRs Opened"
+                    }
+                  ]
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 6,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "pr-cycle-time-vs-first-review-latency-by-pr-size",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "8fe8df44",
+                  "fields": [
+                    {
+                      "name": "pr_size_bucket",
+                      "expression": "`pr_size_bucket`"
+                    },
+                    {
+                      "name": "avg(pr_cycle_time_hours)",
+                      "expression": "AVG(`pr_cycle_time_hours`)"
+                    },
+                    {
+                      "name": "avg(time_to_first_review_hours)",
+                      "expression": "AVG(`time_to_first_review_hours`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "PR Cycle Time vs. First Review Latency by PR Size",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "pr_size_bucket",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "fields": [
+                    {
+                      "fieldName": "avg(pr_cycle_time_hours)",
+                      "displayName": "Avg Cycle Time (Hrs)"
+                    },
+                    {
+                      "fieldName": "avg(time_to_first_review_hours)",
+                      "displayName": "Avg First Review (Hrs)"
+                    }
+                  ]
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 4,
+            "width": 6,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "issue-resolution-48h-sla-status",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "eb58b939",
+                  "fields": [
+                    {
+                      "name": "is_sla_breached_48h",
+                      "expression": "`is_sla_breached_48h`"
+                    },
+                    {
+                      "name": "issue_state",
+                      "expression": "`issue_state`"
+                    },
+                    {
+                      "name": "count(issue_id)",
+                      "expression": "COUNT(`issue_id`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Issue Resolution & 48h SLA Status",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "issue_state",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "count(issue_id)",
+                  "displayName": "Issue Count",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "is_sla_breached_48h",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 5,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "a6b9c6f6",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "5937cde6",
+                  "fields": [
+                    {
+                      "name": "contributor_login",
+                      "expression": "`contributor_login`"
+                    },
+                    {
+                      "name": "repo_name",
+                      "expression": "`repo_name`"
+                    },
+                    {
+                      "name": "prs_authored_count",
+                      "expression": "`prs_authored_count`"
+                    },
+                    {
+                      "name": "prs_merged_count",
+                      "expression": "`prs_merged_count`"
+                    },
+                    {
+                      "name": "total_lines_authored",
+                      "expression": "`total_lines_authored`"
+                    },
+                    {
+                      "name": "avg_pr_cycle_time_hours",
+                      "expression": "`avg_pr_cycle_time_hours`"
+                    },
+                    {
+                      "name": "reviews_submitted_count",
+                      "expression": "`reviews_submitted_count`"
+                    },
+                    {
+                      "name": "issues_opened_count",
+                      "expression": "`issues_opened_count`"
+                    }
+                  ],
+                  "disaggregated": true,
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "`prs_authored_count`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Contributor Engineering Velocity Leaderboard",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "contributor_login",
+                    "displayName": "Contributor"
+                  },
+                  {
+                    "fieldName": "repo_name",
+                    "displayName": "Repository"
+                  },
+                  {
+                    "fieldName": "prs_authored_count",
+                    "displayName": "PRs Authored"
+                  },
+                  {
+                    "fieldName": "prs_merged_count",
+                    "displayName": "PRs Merged"
+                  },
+                  {
+                    "fieldName": "total_lines_authored",
+                    "displayName": "Lines Changed"
+                  },
+                  {
+                    "fieldName": "avg_pr_cycle_time_hours",
+                    "displayName": "Avg Cycle Time (Hrs)"
+                  },
+                  {
+                    "fieldName": "reviews_submitted_count",
+                    "displayName": "Reviews Given"
+                  },
+                  {
+                    "fieldName": "issues_opened_count",
+                    "displayName": "Issues Opened"
+                  }
+                ],
+                "rowOrder": [
+                  {
+                    "by": "column-reversed",
+                    "field": {
+                      "index": 2
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 5,
+            "y": 11,
+            "width": 7,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
